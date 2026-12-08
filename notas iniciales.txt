@@ -1,0 +1,305 @@
+# Azeroth Guild Manager
+
+Azeroth Guild Manager es una aplicación FullStack inspirada en World of Warcraft cuyo objetivo es 
+facilitar la gestión de hermandades (guilds), personajes y eventos dentro del juego. 
+La idea surge de la necesidad de centralizar en una única plataforma todas las herramientas de 
+organización que normalmente los jugadores distribuyen entre Discord, hojas de cálculo, calendarios 
+y aplicaciones externas.
+
+La aplicación permitirá que los usuarios se registren y accedan mediante autenticación segura basada en
+ JWT. Una vez autenticados, podrán crear y gestionar uno o varios personajes indicando información 
+relevante como reino, raza, clase, especialización e item level.
+
+Los usuarios podrán crear hermandades o unirse a hermandades ya existentes. Cada guild contará con 
+información propia, descripción, servidor, facción y un sistema de gestión de miembros. 
+Además, existirá un rol especial de Guild Master encargado de administrar la hermandad y gestionar 
+sus actividades.
+
+Uno de los elementos principales del proyecto será la gestión de raids y eventos. Los Guild Masters 
+podrán crear raids programadas indicando fecha, descripción y número máximo de participantes. Los 
+jugadores podrán consultar los eventos disponibles e inscribirse utilizando alguno de sus personajes, 
+permitiendo a los organizadores conocer la composición del grupo y controlar la asistencia.
+
+Desde el punto de vista técnico, el proyecto se desarrollará siguiendo una arquitectura FullStack 
+compuesta por un frontend en React y un backend en Express. La persistencia de datos se realizará 
+mediante MongoDB utilizando Mongoose como ODM. La comunicación entre cliente y servidor se llevará a 
+cabo mediante una API REST documentada con Swagger.
+
+El sistema incluirá las operaciones CRUD necesarias para la gestión de usuarios, personajes, 
+hermandades y raids. También incorporará validaciones de formularios, control de acceso mediante roles,
+ rutas protegidas, búsqueda y filtrado de información, así como testing unitario para los componentes 
+más importantes de la aplicación.
+
+El modelo de datos estará formado principalmente por las entidades User, Character, Guild, Raid y 
+RaidSignup, estableciendo relaciones entre ellas para representar la pertenencia a hermandades y la 
+participación en eventos.
+
+La aplicación estará diseñada siguiendo una filosofía mobile-first y será desplegada en servicios 
+cloud como Vercel y Render. El objetivo final es desarrollar una plataforma funcional, escalable y 
+visualmente atractiva que permita demostrar los conocimientos adquiridos durante el curso en 
+tecnologías frontend, backend, bases de datos, autenticación, testing y despliegue.
+
+========================================
+AZEROTH GUILD MANAGER
+PROYECTO FULLSTACK
+========================================
+
+DESCRIPCIÓN
+
+Aplicación FullStack inspirada en World of Warcraft que permite a los usuarios gestionar personajes, 
+hermandades (guilds), eventos y raids desde una plataforma centralizada.
+
+El objetivo es ofrecer una herramienta para la organización de comunidades de jugadores mediante 
+gestión de personajes, miembros, eventos programados y asistencia a raids.
+
+========================================
+FUNCIONALIDADES MVP
+========================================
+
+AUTENTICACIÓN
+
+- Registro de usuarios
+- Inicio de sesión
+- Cierre de sesión
+- Autenticación mediante JWT
+- Rutas protegidas
+- Gestión de roles
+
+USUARIOS
+
+- Ver perfil
+- Editar perfil
+- Gestión de cuenta
+
+PERSONAJES
+
+- Crear personaje
+- Editar personaje
+- Eliminar personaje
+- Listado de personajes propios
+
+Datos del personaje:
+
+- Nombre
+- Reino
+- Facción
+- Raza
+- Clase
+- Especialización
+- Item Level
+
+GUILDS
+
+- Crear hermandad
+- Consultar hermandades
+- Editar hermandad
+- Eliminar hermandad
+- Ver detalle de una hermandad
+- Solicitar ingreso
+- Abandonar hermandad
+
+MIEMBROS
+
+- Ver miembros de la guild
+- Gestionar miembros
+- Asignar roles
+
+RAIDS
+
+- Crear raid
+- Consultar raids
+- Editar raid
+- Eliminar raid
+- Ver detalle de raid
+
+INSCRIPCIONES
+
+- Apuntarse a una raid
+- Cancelar asistencia
+- Ver asistentes
+- Control de plazas disponibles
+
+FILTROS Y BÚSQUEDAS
+
+- Buscar personajes
+- Filtrar por clase
+- Filtrar por reino
+- Filtrar por facción
+- Filtrar por item level
+- Buscar guilds
+
+DASHBOARD
+
+- Número de personajes
+- Número de miembros
+- Próximas raids
+- Estadísticas básicas
+
+========================================
+FUNCIONALIDADES EXTRA
+========================================
+
+- Sistema de rangos
+- Logros (Achievements)
+- Avatares de usuario
+- Subida de imágenes con Cloudinary
+- Calendario visual de eventos
+- Historial de raids
+- Sistema de notificaciones
+- Exportación de datos
+- Ranking de actividad
+
+========================================
+MODELO DE DATOS
+========================================
+
+User
+
+- username
+- email
+- password
+- role
+
+Character
+
+- name
+- realm
+- race
+- class
+- specialization
+- itemLevel
+- owner
+
+Guild
+
+- name
+- server
+- faction
+- description
+- guildMaster
+- members
+
+Raid
+
+- title
+- raidName
+- date
+- description
+- guild
+
+RaidSignup
+
+- raid
+- character
+
+========================================
+RELACIONES
+========================================
+
+User 1 ------ N Character
+
+User 1 ------ N Guild
+
+Guild 1 ------ N Character
+
+Guild 1 ------ N Raid
+
+Character N ------ N Raid
+(mediante RaidSignup)
+
+========================================
+STACK FRONTEND
+========================================
+
+- React
+- React Router
+- Axios
+- Context API
+- Tailwind CSS
+- React Hook Form
+- React Icons
+
+Hooks requeridos:
+
+- useState
+- useEffect
+- useContext
+- useParams
+- useRef
+- Custom Hooks
+
+========================================
+STACK BACKEND
+========================================
+
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- JWT
+- bcrypt
+- dotenv
+- cors
+- multer (opcional)
+- cloudinary (opcional)
+
+========================================
+DOCUMENTACIÓN
+========================================
+
+- Swagger
+- Swagger UI
+
+========================================
+TESTING
+========================================
+
+Backend
+
+- Jest
+- Supertest
+
+Frontend
+
+- Vitest
+- React Testing Library
+
+========================================
+DESPLIEGUE
+========================================
+
+Frontend
+
+- Vercel
+
+Backend
+
+- Render
+
+Base de datos
+
+- MongoDB Atlas
+
+========================================
+REQUISITOS DEL CURSO CUBIERTOS
+========================================
+
+- React
+- Express
+- MongoDB
+- Mongoose
+- API REST
+- CRUD completo
+- JWT
+- Swagger
+- Testing
+- Relaciones entre colecciones
+- Validaciones Regex
+- Responsive Design
+- Mobile First
+- Semántica HTML5
+- Rutas protegidas
+- Gestión de estados
+- Consumo de API
+- Git Flow
+- Deploy en producción
