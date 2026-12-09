@@ -9,6 +9,9 @@ const characterRoutes = require(
 const guildRoutes = require(
   "./routes/guild.routes"
 );
+const raidRoutes = require(
+  "./routes/raid.routes"
+);
 
 const app = express();
 
@@ -19,6 +22,7 @@ app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
 app.use("/characters", characterRoutes);
 app.use("/guilds", guildRoutes);
+app.use("/raids", raidRoutes);
 
 
 app.get("/", (req, res) => {
