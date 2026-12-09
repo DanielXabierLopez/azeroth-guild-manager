@@ -7,3 +7,18 @@ export const getCharacters = (token) => {
     },
   });
 };
+
+export const createCharacter = (
+  token,
+  characterData
+) => {
+  return api.post(
+    "/characters",
+    characterData,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+};
