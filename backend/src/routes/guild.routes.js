@@ -5,6 +5,8 @@ const {
   getGuilds,
   updateGuild,
   deleteGuild,
+  joinGuild,
+  leaveGuild,
 } = require("../controllers/guild.controller");
 
 const verifyToken = require(
@@ -20,5 +22,17 @@ router.get("/", verifyToken, getGuilds);
 router.put("/:id", verifyToken, updateGuild);
 
 router.delete("/:id", verifyToken, deleteGuild);
+
+router.post(
+  "/:id/join",
+  verifyToken,
+  joinGuild
+);
+
+router.post(
+  "/:id/leave",
+  verifyToken,
+  leaveGuild
+);
 
 module.exports = router;

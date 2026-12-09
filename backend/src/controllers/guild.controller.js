@@ -99,10 +99,69 @@ const deleteGuild = async (req, res) => {
     });
   }
 };
+const joinGuild = async (req, res) => {
+  try {
+    const guild = await Guild.findById(req.params.id);
+
+    if (!guild) {
+      return res.status(404).json({
+        message: "Guild no encontrada",
+      });
+    }
+
+    if (guild.members.includes(req.user.id)) {
+      return res.status(400).json({
+        message: "Ya perteneces a la guild",
+      });
+    }
+
+    guild.members.push(req.user.id);
+
+    await guild.save();
+
+    res.status(200).json({
+      message: "Te has unido a la guild",
+      guild,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+const leaveGuild = async (req, res) => {
+  try {
+    const guild = await Guild.findById(req.params.id);
+
+    if (!guild) {
+      return res.status(404).json({
+        message: "Guild no encontrada",
+      });
+    }
+
+    guild.members = guild.members.filter(
+      memberId =>
+        memberId.toString() !== req.user.id
+    );
+
+    await guild.save();
+
+    res.status(200).json({
+      message: "Has abandonado la guild",
+      guild,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
 
 module.exports = {
   createGuild,
   getGuilds,
   updateGuild,
   deleteGuild,
+  joinGuild,
+  leaveGuild,
 };
