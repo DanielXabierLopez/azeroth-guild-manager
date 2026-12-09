@@ -13,6 +13,10 @@ const raidRoutes = require(
   "./routes/raid.routes"
 );
 
+const raidSignupRoutes = require(
+  "./routes/raidSignup.routes"
+);
+
 const app = express();
 
 app.use(cors());
@@ -23,6 +27,10 @@ app.use("/users", userRoutes);
 app.use("/characters", characterRoutes);
 app.use("/guilds", guildRoutes);
 app.use("/raids", raidRoutes);
+app.use(
+  "/raid-signups",
+  raidSignupRoutes
+);
 
 
 app.get("/", (req, res) => {
