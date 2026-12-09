@@ -30,7 +30,21 @@ const createCharacter = async (req, res) => {
     });
   }
 };
+const getMyCharacters = async (req, res) => {
+  try {
+    const characters = await Character.find({
+      owner: req.user.id,
+    });
+
+    res.status(200).json(characters);
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
 
 module.exports = {
   createCharacter,
+  getMyCharacters,
 };

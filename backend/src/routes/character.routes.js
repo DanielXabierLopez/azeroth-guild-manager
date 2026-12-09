@@ -2,6 +2,7 @@ const express = require("express");
 
 const {
   createCharacter,
+  getMyCharacters,
 } = require("../controllers/character.controller");
 
 const verifyToken = require(
@@ -11,5 +12,6 @@ const verifyToken = require(
 const router = express.Router();
 
 router.post("/", verifyToken, createCharacter);
+router.get("/", verifyToken, getMyCharacters);
 
 module.exports = router;
