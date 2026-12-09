@@ -7,3 +7,18 @@ export const getGuilds = (token) => {
     },
   });
 };
+
+export const createGuild = (
+  token,
+  guildData
+) => {
+  return api.post(
+    "/guilds",
+    guildData,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+};
