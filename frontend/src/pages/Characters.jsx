@@ -3,11 +3,14 @@ import {
   getCharacters,
   createCharacter,
   deleteCharacter,
+  updateCharacter,
 } from "../services/character.service";
 
 const Characters = () => {
   const [characters, setCharacters] =
     useState([]);
+  const [editingId, setEditingId] =
+    useState(null);
 
   const races = [
     "Orc",
@@ -74,6 +77,19 @@ const Characters = () => {
       "Restoration",
     ],
   };
+  const classColors = {
+    Warrior: "#C79C6E",
+    Paladin: "#F58CBA",
+    Hunter: "#ABD473",
+    Rogue: "#FFF569",
+    Priest: "#FFFFFF",
+    "Death Knight": "#C41F3B",
+    Shaman: "#0070DE",
+    Mage: "#69CCF0",
+    Warlock: "#9482C9",
+    Monk: "#00FF96",
+    Druid: "#FF7D0A",
+  };
 
   const [formData, setFormData] =
     useState({
@@ -129,10 +145,19 @@ const Characters = () => {
       const token =
         localStorage.getItem("token");
 
-      await createCharacter(
-        token,
-        formData
-      );
+      if (editingId) {
+        await updateCharacter(
+          token,
+          editingId,
+          formData
+        );
+      } else {
+        await createCharacter(
+          token,
+          formData
+        );
+      }
+
 
       setFormData({
         name: "",
@@ -142,6 +167,7 @@ const Characters = () => {
         specialization: "",
         itemLevel: "",
       });
+      setEditingId(null);
 
       loadCharacters();
     } catch (error) {
@@ -166,17 +192,33 @@ const Characters = () => {
       console.error(error);
     }
   };
+  const handleEdit = (
+    character
+  ) => {
+    setEditingId(character._id);
+
+    setFormData({
+      name: character.name || "",
+      realm: character.realm || "",
+      race: character.race || "",
+      class: character.class || "",
+      specialization:
+        character.specialization || "",
+      itemLevel:
+        character.itemLevel || "",
+    });
+  };
 
   return (
     <div>
       <h1>Characters</h1>
 
       <form onSubmit={handleSubmit}>        <input
-          name="name"
-          placeholder="Nombre"
-          value={formData.name}
-          onChange={handleChange}
-        />
+        name="name"
+        placeholder="Nombre"
+        value={formData.name}
+        onChange={handleChange}
+      />
 
         <input
           name="realm"
@@ -256,51 +298,79 @@ const Characters = () => {
         />
 
         <button type="submit">
-          Crear Personaje
+          {editingId
+            ? "Guardar Cambios"
+            : "Crear Personaje"}
         </button>
       </form>
 
       <hr />
 
       <div className="card-grid">
-  {characters.map((character) => (
-    <div
-      key={character._id}
-      className="card"
-    >
-      <h3>{character.name}</h3>
+        {characters.map((character) => (
+          <div
+            key={character._id}
+            className="card"
+          >
+            <h3
+              style={{
+                color:
+                  classColors[
+                  character.class
+                  ] || "#c89b3c",
+              }}
+            >
+              {character.name}
+            </h3>
 
-      <p>
-        {character.race}
-      </p>
+            <p>
+              {character.race}
+            </p>
 
-      <p>
-        {character.class} -{" "}
-        {
-          character.specialization
-        }
-      </p>
+            <p>
+              {character.class} -{" "}
+              {
+                character.specialization
+              }
+            </p>
 
-      <p>
-        Item Level:
-        {" "}
-        {character.itemLevel}
-      </p>
+            <p>
+              Item Level:
+              {" "}
+              {character.itemLevel}
+            </p>
 
-      <button
-        onClick={() =>
-          handleDelete(
-            character._id
-          )
-        }
-      >
-        Eliminar
-      </button>
-    </div>
-  ))}
-</div>
+            <div
+              style={{
+                display: "flex",
+                gap: "0.5rem",
+                marginTop: "1rem",
+              }}
+            >
+              <button
+                onClick={() =>
+                  handleEdit(character)
+                }
+              >
+                Editar
+              </button>
+
+              <button
+                onClick={() =>
+                  handleDelete(
+                    character._id
+                  )
+                }
+              >
+                Eliminar
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
+
 
 export default Characters;

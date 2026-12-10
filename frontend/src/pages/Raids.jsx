@@ -4,6 +4,7 @@ import {
   getRaids,
   createRaid,
   deleteRaid,
+  updateRaid,
 } from "../services/raid.service";
 
 import { getGuilds } from "../services/guild.service";
@@ -11,6 +12,8 @@ import { getGuilds } from "../services/guild.service";
 const Raids = () => {
   const [raids, setRaids] = useState([]);
   const [guilds, setGuilds] = useState([]);
+  const [editingId, setEditingId] =
+    useState(null);
 
   const [formData, setFormData] =
     useState({
@@ -69,10 +72,18 @@ const Raids = () => {
       const token =
         localStorage.getItem("token");
 
-      await createRaid(
-        token,
-        formData
-      );
+      if (editingId) {
+        await updateRaid(
+          token,
+          editingId,
+          formData
+        );
+      } else {
+        await createRaid(
+          token,
+          formData
+        );
+      }
 
       await loadRaids();
 
@@ -84,9 +95,48 @@ const Raids = () => {
         maxPlayers: 20,
         guild: "",
       });
+
+      setEditingId(null);
     } catch (error) {
       console.error(error);
     }
+  };
+
+  const handleDelete = async (
+    raidId
+  ) => {
+    try {
+      const token =
+        localStorage.getItem("token");
+
+      await deleteRaid(
+        token,
+        raidId
+      );
+
+      loadRaids();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const handleEdit = (raid) => {
+    setEditingId(raid._id);
+
+    setFormData({
+      title: raid.title || "",
+      raidName:
+        raid.raidName || "",
+      date: raid.date || "",
+      description:
+        raid.description || "",
+      maxPlayers:
+        raid.maxPlayers || 20,
+      guild:
+        raid.guild?._id ||
+        raid.guild ||
+        "",
+    });
   };
 
   return (
@@ -94,7 +144,7 @@ const Raids = () => {
       <h1>Raids</h1>
 
       <form onSubmit={handleSubmit}>
-        <input
+                <input
           name="title"
           placeholder="Título"
           value={formData.title}
@@ -149,67 +199,71 @@ const Raids = () => {
         </select>
 
         <button type="submit">
-          Crear Raid
+          {editingId
+            ? "Guardar Cambios"
+            : "Crear Raid"}
         </button>
       </form>
 
       <hr />
 
       <div className="card-grid">
-  {raids.map((raid) => (
-    <div
-      key={raid._id}
-      className="card"
-    >
-      <h3>{raid.title}</h3>
+        {raids.map((raid) => (
+          <div
+            key={raid._id}
+            className="card"
+          >
+            <h3>{raid.title}</h3>
 
-      <p>{raid.raidName}</p>
+            <p>{raid.raidName}</p>
 
-      <p>
-        Máximo jugadores:
-        {" "}
-        {raid.maxPlayers}
-      </p>
+            <p>
+              Máximo jugadores:
+              {" "}
+              {raid.maxPlayers}
+            </p>
 
-      <p>{raid.description}</p>
+            <p>
+              {raid.description}
+            </p>
 
-      {raid.guild && (
-        <p>
-          Guild:
-          {" "}
-          {raid.guild.name}
-        </p>
-      )}
+            {raid.guild && (
+              <p>
+                Guild:{" "}
+                {raid.guild.name}
+              </p>
+            )}
 
-      <button
-        onClick={() =>
-          handleDelete(raid._id)
-        }
-      >
-        Eliminar
-      </button>
-    </div>
-  ))}
-</div>
+            <div
+              style={{
+                display: "flex",
+                gap: "0.5rem",
+                marginTop: "1rem",
+              }}
+            >
+              <button
+                onClick={() =>
+                  handleEdit(raid)
+                }
+              >
+                Editar
+              </button>
+
+              <button
+                onClick={() =>
+                  handleDelete(
+                    raid._id
+                  )
+                }
+              >
+                Eliminar
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
-};
-const handleDelete = async (
-  raidId
-) => {
-  try {
-    const token =
-      localStorage.getItem("token");
-
-    await deleteRaid(
-      token,
-      raidId
-    );
-
-    loadRaids();
-  } catch (error) {
-    console.error(error);
-  }
 };
 
 export default Raids;

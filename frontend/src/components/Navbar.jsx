@@ -5,6 +5,8 @@ import {
 
 import { useAuth } from "../hooks/useAuth";
 
+import "../styles/navbar.css";
+
 const Navbar = () => {
   const { logout } = useAuth();
 
@@ -16,24 +18,12 @@ const Navbar = () => {
   };
 
   return (
-    <nav
-      style={{
-        display: "flex",
-        justifyContent:
-          "space-between",
-        alignItems: "center",
-        padding: "1rem 2rem",
-        background: "#111",
-      }}
-    >
-      <h2>Azeroth Guild Manager</h2>
+    <nav className="navbar">
+      <h2 className="navbar-logo">
+        Azeroth Guild Manager
+      </h2>
 
-      <div
-        style={{
-          display: "flex",
-          gap: "1rem",
-        }}
-      >
+      <div className="navbar-links">
         <Link to="/dashboard">
           Dashboard
         </Link>
@@ -51,6 +41,7 @@ const Navbar = () => {
         </Link>
 
         <button
+          className="logout-btn"
           onClick={handleLogout}
         >
           Logout

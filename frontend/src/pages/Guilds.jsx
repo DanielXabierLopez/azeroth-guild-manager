@@ -4,11 +4,15 @@ import {
   getGuilds,
   createGuild,
   deleteGuild,
+  updateGuild,
 } from "../services/guild.service";
+
 
 const Guilds = () => {
   const [guilds, setGuilds] =
     useState([]);
+  const [editingId, setEditingId] =
+    useState(null);
 
   const [formData, setFormData] =
     useState({
@@ -43,6 +47,21 @@ const Guilds = () => {
         e.target.value,
     });
   };
+  const handleEdit = (
+    guild
+  ) => {
+    setEditingId(guild._id);
+
+    setFormData({
+      name: guild.name || "",
+      server: guild.server || "",
+      faction:
+        guild.faction || "Horde",
+      description:
+        guild.description || "",
+    });
+  };
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -51,10 +70,18 @@ const Guilds = () => {
       const token =
         localStorage.getItem("token");
 
-      await createGuild(
-        token,
-        formData
-      );
+      if (editingId) {
+        await updateGuild(
+          token,
+          editingId,
+          formData
+        );
+      } else {
+        await createGuild(
+          token,
+          formData
+        );
+      }
 
       setFormData({
         name: "",
@@ -63,28 +90,30 @@ const Guilds = () => {
         description: "",
       });
 
+      setEditingId(null);
+
       loadGuilds();
     } catch (error) {
       console.error(error);
     }
   };
   const handleDelete = async (
-  guildId
-) => {
-  try {
-    const token =
-      localStorage.getItem("token");
+    guildId
+  ) => {
+    try {
+      const token =
+        localStorage.getItem("token");
 
-    await deleteGuild(
-      token,
-      guildId
-    );
+      await deleteGuild(
+        token,
+        guildId
+      );
 
-    loadGuilds();
-  } catch (error) {
-    console.error(error);
-  }
-};
+      loadGuilds();
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
     <div>
@@ -129,42 +158,60 @@ const Guilds = () => {
         />
 
         <button type="submit">
-          Crear Guild
+          {editingId
+            ? "Guardar Cambios"
+            : "Crear Guild"}
         </button>
       </form>
 
       <hr />
 
       <div className="card-grid">
-  {guilds.map((guild) => (
-    <div
-      key={guild._id}
-      className="card"
-    >
-      <h3>{guild.name}</h3>
+        {guilds.map((guild) => (
+          <div
+            key={guild._id}
+            className="card"
+          >
+            <h3>{guild.name}</h3>
 
-      <p>
-        Servidor: {guild.server}
-      </p>
+            <p>
+              Servidor: {guild.server}
+            </p>
 
-      <p>
-        Facción: {guild.faction}
-      </p>
+            <p>
+              Facción: {guild.faction}
+            </p>
 
-      <p>
-        {guild.description}
-      </p>
+            <p>
+              {guild.description}
+            </p>
 
-      <button
-        onClick={() =>
-          handleDelete(guild._id)
-        }
-      >
-        Eliminar
-      </button>
-    </div>
-  ))}
-</div>
+            <div
+              style={{
+                display: "flex",
+                gap: "0.5rem",
+                marginTop: "1rem",
+              }}
+            >
+              <button
+                onClick={() =>
+                  handleEdit(guild)
+                }
+              >
+                Editar
+              </button>
+
+              <button
+                onClick={() =>
+                  handleDelete(guild._id)
+                }
+              >
+                Eliminar
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

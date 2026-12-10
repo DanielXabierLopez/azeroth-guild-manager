@@ -1,0 +1,35 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 1rem 2rem;
+
+  background: #111;
+  border-bottom: 2px solid #c89b3c;
+}
+
+.navbar-logo {
+  color: #c89b3c;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar-links a {
+  padding: 0.5rem;
+  transition: 0.3s;
+}
+
+.navbar-links a:hover {
+  color: #c89b3c;
+}
+
+.logout-btn {
+  margin-left: 1rem;
+}

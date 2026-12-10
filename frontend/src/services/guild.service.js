@@ -35,3 +35,18 @@ export const deleteGuild = (
     }
   );
 };
+export const updateGuild = (
+  token,
+  guildId,
+  guildData
+) => {
+  return api.put(
+    `/guilds/${guildId}`,
+    guildData,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+};

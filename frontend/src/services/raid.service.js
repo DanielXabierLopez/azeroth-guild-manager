@@ -35,3 +35,18 @@ export const deleteRaid = (
     }
   );
 };
+export const updateRaid = (
+  token,
+  raidId,
+  raidData
+) => {
+  return api.put(
+    `/raids/${raidId}`,
+    raidData,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+};
