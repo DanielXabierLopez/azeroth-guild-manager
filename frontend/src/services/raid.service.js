@@ -7,3 +7,18 @@ export const getRaids = (token) => {
     },
   });
 };
+
+export const createRaid = (
+  token,
+  raidData
+) => {
+  return api.post(
+    "/raids",
+    raidData,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+};
