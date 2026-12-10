@@ -27,11 +27,13 @@ const decoded = jwt.verify(
     req.user = decoded;
 
     next();
-  } catch (error) {
-    return res.status(401).json({
-      message: "Token inválido",
-    });
-  }
+  }  catch (error) {
+  console.log(error);
+
+  return res.status(401).json({
+    message: error.message,
+  });
+}
 };
 
 module.exports = verifyToken;
