@@ -1,4 +1,7 @@
 const Guild = require("../models/guild.model");
+const Character = require(
+  "../models/character.model"
+);
 
 const createGuild = async (req, res) => {
   try {
@@ -7,15 +10,28 @@ const createGuild = async (req, res) => {
       server,
       faction,
       description,
+      characterId,
     } = req.body;
+
+    const character =
+      await Character.findById(
+        characterId
+      );
+
+    if (!character) {
+      return res.status(404).json({
+        message:
+          "Personaje no encontrado",
+      });
+    }
 
     const guild = new Guild({
       name,
       server,
       faction,
       description,
-      guildMaster: req.user.id,
-      members: [req.user.id],
+      guildMaster: characterId,
+      members: [characterId],
     });
 
     await guild.save();
@@ -31,8 +47,14 @@ const createGuild = async (req, res) => {
 const getGuilds = async (req, res) => {
   try {
     const guilds = await Guild.find()
-      .populate("guildMaster", "username")
-      .populate("members", "username");
+      .populate(
+        "guildMaster",
+        "name class specialization"
+      )
+      .populate(
+        "members",
+        "name class specialization"
+      );
 
     res.status(200).json(guilds);
   } catch (error) {
@@ -41,29 +63,29 @@ const getGuilds = async (req, res) => {
     });
   }
 };
+
 const updateGuild = async (req, res) => {
   try {
-    const guild = await Guild.findById(req.params.id);
+    const guild =
+      await Guild.findById(
+        req.params.id
+      );
 
     if (!guild) {
       return res.status(404).json({
-        message: "Guild no encontrada",
+        message:
+          "Guild no encontrada",
       });
     }
 
-    if (guild.guildMaster.toString() !== req.user.id) {
-      return res.status(403).json({
-        message: "Solo el Guild Master puede editar la guild",
-      });
-    }
-
-    const updatedGuild = await Guild.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      {
-        new: true,
-      }
-    );
+    const updatedGuild =
+      await Guild.findByIdAndUpdate(
+        req.params.id,
+        req.body,
+        {
+          new: true,
+        }
+      );
 
     res.status(200).json(updatedGuild);
   } catch (error) {
@@ -72,26 +94,28 @@ const updateGuild = async (req, res) => {
     });
   }
 };
+
 const deleteGuild = async (req, res) => {
   try {
-    const guild = await Guild.findById(req.params.id);
+    const guild =
+      await Guild.findById(
+        req.params.id
+      );
 
     if (!guild) {
       return res.status(404).json({
-        message: "Guild no encontrada",
+        message:
+          "Guild no encontrada",
       });
     }
 
-    if (guild.guildMaster.toString() !== req.user.id) {
-      return res.status(403).json({
-        message: "Solo el Guild Master puede eliminar la guild",
-      });
-    }
-
-    await Guild.findByIdAndDelete(req.params.id);
+    await Guild.findByIdAndDelete(
+      req.params.id
+    );
 
     res.status(200).json({
-      message: "Guild eliminada correctamente",
+      message:
+        "Guild eliminada correctamente",
     });
   } catch (error) {
     res.status(500).json({
@@ -99,28 +123,58 @@ const deleteGuild = async (req, res) => {
     });
   }
 };
+
 const joinGuild = async (req, res) => {
   try {
-    const guild = await Guild.findById(req.params.id);
+    const { characterId } =
+      req.body;
+
+    const guild =
+      await Guild.findById(
+        req.params.id
+      );
 
     if (!guild) {
       return res.status(404).json({
-        message: "Guild no encontrada",
+        message:
+          "Guild no encontrada",
       });
     }
 
-    if (guild.members.includes(req.user.id)) {
+    const character =
+      await Character.findById(
+        characterId
+      );
+
+    if (!character) {
+      return res.status(404).json({
+        message:
+          "Personaje no encontrado",
+      });
+    }
+
+    if (
+      guild.members.some(
+        (memberId) =>
+          memberId.toString() ===
+          characterId
+      )
+    ) {
       return res.status(400).json({
-        message: "Ya perteneces a la guild",
+        message:
+          "Ese personaje ya pertenece a la guild",
       });
     }
 
-    guild.members.push(req.user.id);
+    guild.members.push(
+      characterId
+    );
 
     await guild.save();
 
     res.status(200).json({
-      message: "Te has unido a la guild",
+      message:
+        "Personaje unido a la guild",
       guild,
     });
   } catch (error) {
@@ -129,25 +183,39 @@ const joinGuild = async (req, res) => {
     });
   }
 };
-const leaveGuild = async (req, res) => {
+
+const leaveGuild = async (
+  req,
+  res
+) => {
   try {
-    const guild = await Guild.findById(req.params.id);
+    const { characterId } =
+      req.body;
+
+    const guild =
+      await Guild.findById(
+        req.params.id
+      );
 
     if (!guild) {
       return res.status(404).json({
-        message: "Guild no encontrada",
+        message:
+          "Guild no encontrada",
       });
     }
 
-    guild.members = guild.members.filter(
-      memberId =>
-        memberId.toString() !== req.user.id
-    );
+    guild.members =
+      guild.members.filter(
+        (memberId) =>
+          memberId.toString() !==
+          characterId
+      );
 
     await guild.save();
 
     res.status(200).json({
-      message: "Has abandonado la guild",
+      message:
+        "Personaje abandonó la guild",
       guild,
     });
   } catch (error) {

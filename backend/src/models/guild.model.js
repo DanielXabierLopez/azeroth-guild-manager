@@ -26,14 +26,14 @@ const guildSchema = new mongoose.Schema(
 
     guildMaster: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      ref: "Character",
       required: true,
     },
 
     members: [
       {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
+        ref: "Character",
       },
     ],
   },
