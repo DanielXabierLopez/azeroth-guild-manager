@@ -22,3 +22,17 @@ export const createCharacter = (
     }
   );
 };
+
+export const deleteCharacter = (
+  token,
+  characterId
+) => {
+  return api.delete(
+    `/characters/${characterId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+};

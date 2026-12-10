@@ -3,11 +3,37 @@ import { useEffect, useState } from "react";
 import {
   getCharacters,
   createCharacter,
+  deleteCharacter,
 } from "../services/character.service";
 
 const Characters = () => {
   const [characters, setCharacters] =
     useState([]);
+
+  const races = [
+    "Orc",
+    "Troll",
+    "Tauren",
+    "Undead",
+    "Blood Elf",
+    "Human",
+    "Night Elf",
+    "Dwarf",
+  ];
+
+  const classes = [
+    "Warrior",
+    "Paladin",
+    "Hunter",
+    "Rogue",
+    "Priest",
+    "Death Knight",
+    "Shaman",
+    "Mage",
+    "Warlock",
+    "Monk",
+    "Druid",
+  ];
 
   const [formData, setFormData] =
     useState({
@@ -71,6 +97,24 @@ const Characters = () => {
     }
   };
 
+  const handleDelete = async (
+    characterId
+  ) => {
+    try {
+      const token =
+        localStorage.getItem("token");
+
+      await deleteCharacter(
+        token,
+        characterId
+      );
+
+      loadCharacters();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <div>
       <h1>Characters</h1>
@@ -90,24 +134,50 @@ const Characters = () => {
           onChange={handleChange}
         />
 
-        <input
+        <select
           name="race"
-          placeholder="Raza"
           value={formData.race}
           onChange={handleChange}
-        />
+        >
+          <option value="">
+            Selecciona raza
+          </option>
 
-        <input
+          {races.map((race) => (
+            <option
+              key={race}
+              value={race}
+            >
+              {race}
+            </option>
+          ))}
+        </select>
+
+        <select
           name="class"
-          placeholder="Clase"
           value={formData.class}
           onChange={handleChange}
-        />
+        >
+          <option value="">
+            Selecciona clase
+          </option>
+
+          {classes.map((charClass) => (
+            <option
+              key={charClass}
+              value={charClass}
+            >
+              {charClass}
+            </option>
+          ))}
+        </select>
 
         <input
           name="specialization"
           placeholder="Especialización"
-          value={formData.specialization}
+          value={
+            formData.specialization
+          }
           onChange={handleChange}
         />
 
@@ -131,16 +201,32 @@ const Characters = () => {
           <h3>{character.name}</h3>
 
           <p>
-            {character.class} -
-            {" "}
-            {character.specialization}
+            {character.race}
           </p>
 
           <p>
-            Item Level:
-            {" "}
+            {character.class} -{" "}
+            {
+              character.specialization
+            }
+          </p>
+
+          <p>
+            Item Level:{" "}
             {character.itemLevel}
           </p>
+
+          <button
+            onClick={() =>
+              handleDelete(
+                character._id
+              )
+            }
+          >
+            Eliminar
+          </button>
+
+          <hr />
         </div>
       ))}
     </div>
