@@ -176,22 +176,29 @@ const Characters = () => {
   };
 
   const handleDelete = async (
-    characterId
-  ) => {
-    try {
-      const token =
-        localStorage.getItem("token");
+  characterId
+) => {
+  const confirmed =
+    window.confirm(
+      "¿Seguro que quieres eliminar este personaje?"
+    );
 
-      await deleteCharacter(
-        token,
-        characterId
-      );
+  if (!confirmed) return;
 
-      loadCharacters();
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  try {
+    const token =
+      localStorage.getItem("token");
+
+    await deleteCharacter(
+      token,
+      characterId
+    );
+
+    loadCharacters();
+  } catch (error) {
+    console.error(error);
+  }
+};
   const handleEdit = (
     character
   ) => {

@@ -14,6 +14,7 @@ import Dashboard from "../pages/Dashboard";
 import Characters from "../pages/Characters";
 import Guilds from "../pages/Guilds";
 import Raids from "../pages/Raids";
+import NotFound from "../pages/NotFound";
 
 const AppRouter = () => {
   return (
@@ -70,6 +71,10 @@ const AppRouter = () => {
               <Raids />
             </ProtectedRoute>
           }
+        />
+        <Route
+          path="*"
+          element={<NotFound />}
         />
       </Routes>
     </BrowserRouter>

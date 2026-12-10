@@ -35,6 +35,12 @@ const Dashboard = () => {
   return (
     <div className="page">
       <h1>Dashboard</h1>
+      <p>
+        Gestiona personajes,
+        guilds y raids de World
+        of Warcraft desde un único
+        panel de control.
+      </p>
 
       {user && (
         <>
@@ -53,24 +59,49 @@ const Dashboard = () => {
       )}
 
       <div className="card-grid">
-        <div className="card">
-          <h3>Characters</h3>
+        <div className="card stat-card">
+          <h3>⚔️ Characters</h3>
 
-          <p>
+          <p
+            style={{
+              fontSize: "3rem",
+              fontWeight: "bold",
+              color: "#c89b3c",
+              marginTop: "1rem",
+            }}
+          >
             {stats.characters}
           </p>
         </div>
 
-        <div className="card">
-          <h3>Guilds</h3>
+        <div className="card stat-card">
+          <h3>🛡️ Guilds</h3>
 
-          <p>{stats.guilds}</p>
+          <p
+            style={{
+              fontSize: "3rem",
+              fontWeight: "bold",
+              color: "#c89b3c",
+              marginTop: "1rem",
+            }}
+          >
+            {stats.guilds}
+          </p>
         </div>
 
-        <div className="card">
-          <h3>Raids</h3>
+        <div className="card stat-card">
+          <h3>🐉 Raids</h3>
 
-          <p>{stats.raids}</p>
+          <p
+            style={{
+              fontSize: "3rem",
+              fontWeight: "bold",
+              color: "#c89b3c",
+              marginTop: "1rem",
+            }}
+          >
+            {stats.raids}
+          </p>
         </div>
       </div>
     </div>

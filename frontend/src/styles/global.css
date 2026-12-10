@@ -91,3 +91,20 @@ button:hover {
 
   transition: 0.3s;
 }
+.stat-card {
+  text-align: center;
+  min-height: 140px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stat-number {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #c89b3c;
+
+  margin-top: 1rem;
+  margin-bottom: 0;
+}

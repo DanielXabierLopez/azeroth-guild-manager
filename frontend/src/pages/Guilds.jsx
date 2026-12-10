@@ -98,22 +98,29 @@ const Guilds = () => {
     }
   };
   const handleDelete = async (
-    guildId
-  ) => {
-    try {
-      const token =
-        localStorage.getItem("token");
+  guildId
+) => {
+  const confirmed =
+    window.confirm(
+      "¿Seguro que quieres eliminar esta guild?"
+    );
 
-      await deleteGuild(
-        token,
-        guildId
-      );
+  if (!confirmed) return;
 
-      loadGuilds();
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  try {
+    const token =
+      localStorage.getItem("token");
+
+    await deleteGuild(
+      token,
+      guildId
+    );
+
+    loadGuilds();
+  } catch (error) {
+    console.error(error);
+  }
+};
 
   return (
     <div>

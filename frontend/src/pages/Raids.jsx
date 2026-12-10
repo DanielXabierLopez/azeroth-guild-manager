@@ -103,22 +103,29 @@ const Raids = () => {
   };
 
   const handleDelete = async (
-    raidId
-  ) => {
-    try {
-      const token =
-        localStorage.getItem("token");
+  raidId
+) => {
+  const confirmed =
+    window.confirm(
+      "¿Seguro que quieres eliminar esta raid?"
+    );
 
-      await deleteRaid(
-        token,
-        raidId
-      );
+  if (!confirmed) return;
 
-      loadRaids();
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  try {
+    const token =
+      localStorage.getItem("token");
+
+    await deleteRaid(
+      token,
+      raidId
+    );
+
+    loadRaids();
+  } catch (error) {
+    console.error(error);
+  }
+};
 
   const handleEdit = (raid) => {
     setEditingId(raid._id);
