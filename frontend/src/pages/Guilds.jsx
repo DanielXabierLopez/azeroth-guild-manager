@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getCharacters } from "../services/character.service";
 
 import {
   getGuilds,
@@ -11,6 +12,9 @@ import {
 const Guilds = () => {
   const [guilds, setGuilds] =
     useState([]);
+  const [characters, setCharacters] =
+    useState([]);
+
   const [editingId, setEditingId] =
     useState(null);
 
@@ -20,10 +24,12 @@ const Guilds = () => {
       server: "",
       faction: "Horde",
       description: "",
+      characterId: "",
     });
 
   useEffect(() => {
     loadGuilds();
+    loadCharacters();
   }, []);
 
   const loadGuilds = async () => {
@@ -39,6 +45,20 @@ const Guilds = () => {
       console.error(error);
     }
   };
+  const loadCharacters = async () => {
+    try {
+      const token =
+        localStorage.getItem("token");
+
+      const response =
+        await getCharacters(token);
+
+      setCharacters(response.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
 
   const handleChange = (e) => {
     setFormData({
@@ -88,6 +108,7 @@ const Guilds = () => {
         server: "",
         faction: "Horde",
         description: "",
+        characterId: "",
       });
 
       setEditingId(null);
@@ -98,29 +119,29 @@ const Guilds = () => {
     }
   };
   const handleDelete = async (
-  guildId
-) => {
-  const confirmed =
-    window.confirm(
-      "¿Seguro que quieres eliminar esta guild?"
-    );
+    guildId
+  ) => {
+    const confirmed =
+      window.confirm(
+        "¿Seguro que quieres eliminar esta guild?"
+      );
 
-  if (!confirmed) return;
+    if (!confirmed) return;
 
-  try {
-    const token =
-      localStorage.getItem("token");
+    try {
+      const token =
+        localStorage.getItem("token");
 
-    await deleteGuild(
-      token,
-      guildId
-    );
+      await deleteGuild(
+        token,
+        guildId
+      );
 
-    loadGuilds();
-  } catch (error) {
-    console.error(error);
-  }
-};
+      loadGuilds();
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
     <div>
@@ -163,6 +184,24 @@ const Guilds = () => {
           }
           onChange={handleChange}
         />
+        <select
+          name="characterId"
+          value={formData.characterId}
+          onChange={handleChange}
+        >
+          <option value="">
+            Selecciona Guild Master
+          </option>
+
+          {characters.map((character) => (
+            <option
+              key={character._id}
+              value={character._id}
+            >
+              {character.name}
+            </option>
+          ))}
+        </select>
 
         <button type="submit">
           {editingId
