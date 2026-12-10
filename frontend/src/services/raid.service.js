@@ -22,3 +22,16 @@ export const createRaid = (
     }
   );
 };
+export const deleteRaid = (
+  token,
+  raidId
+) => {
+  return api.delete(
+    `/raids/${raidId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+};

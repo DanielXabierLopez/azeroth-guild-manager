@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import {
   getGuilds,
   createGuild,
+  deleteGuild,
 } from "../services/guild.service";
 
 const Guilds = () => {
@@ -67,6 +68,23 @@ const Guilds = () => {
       console.error(error);
     }
   };
+  const handleDelete = async (
+  guildId
+) => {
+  try {
+    const token =
+      localStorage.getItem("token");
+
+    await deleteGuild(
+      token,
+      guildId
+    );
+
+    loadGuilds();
+  } catch (error) {
+    console.error(error);
+  }
+};
 
   return (
     <div>
@@ -117,29 +135,36 @@ const Guilds = () => {
 
       <hr />
 
-      {guilds.map((guild) => (
-        <div key={guild._id}>
-          <h3>{guild.name}</h3>
+      <div className="card-grid">
+  {guilds.map((guild) => (
+    <div
+      key={guild._id}
+      className="card"
+    >
+      <h3>{guild.name}</h3>
 
-          <p>
-            Servidor:
-            {" "}
-            {guild.server}
-          </p>
+      <p>
+        Servidor: {guild.server}
+      </p>
 
-          <p>
-            Facción:
-            {" "}
-            {guild.faction}
-          </p>
+      <p>
+        Facción: {guild.faction}
+      </p>
 
-          <p>
-            {
-              guild.description
-            }
-          </p>
-        </div>
-      ))}
+      <p>
+        {guild.description}
+      </p>
+
+      <button
+        onClick={() =>
+          handleDelete(guild._id)
+        }
+      >
+        Eliminar
+      </button>
+    </div>
+  ))}
+</div>
     </div>
   );
 };

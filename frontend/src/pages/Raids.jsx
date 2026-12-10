@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import {
   getRaids,
   createRaid,
+  deleteRaid,
 } from "../services/raid.service";
 
 import { getGuilds } from "../services/guild.service";
@@ -154,31 +155,61 @@ const Raids = () => {
 
       <hr />
 
-      {raids.map((raid) => (
-        <div key={raid._id}>
-          <h3>{raid.title}</h3>
+      <div className="card-grid">
+  {raids.map((raid) => (
+    <div
+      key={raid._id}
+      className="card"
+    >
+      <h3>{raid.title}</h3>
 
-          <p>{raid.raidName}</p>
+      <p>{raid.raidName}</p>
 
-          <p>
-            Máximo jugadores:
-            {" "}
-            {raid.maxPlayers}
-          </p>
+      <p>
+        Máximo jugadores:
+        {" "}
+        {raid.maxPlayers}
+      </p>
 
-          <p>{raid.description}</p>
+      <p>{raid.description}</p>
 
-          {raid.guild && (
-            <p>
-              Guild:
-              {" "}
-              {raid.guild.name}
-            </p>
-          )}
-        </div>
-      ))}
+      {raid.guild && (
+        <p>
+          Guild:
+          {" "}
+          {raid.guild.name}
+        </p>
+      )}
+
+      <button
+        onClick={() =>
+          handleDelete(raid._id)
+        }
+      >
+        Eliminar
+      </button>
+    </div>
+  ))}
+</div>
     </div>
   );
+};
+const handleDelete = async (
+  raidId
+) => {
+  try {
+    const token =
+      localStorage.getItem("token");
+
+    await deleteRaid(
+      token,
+      raidId
+    );
+
+    loadRaids();
+  } catch (error) {
+    console.error(error);
+  }
 };
 
 export default Raids;

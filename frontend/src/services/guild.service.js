@@ -22,3 +22,16 @@ export const createGuild = (
     }
   );
 };
+export const deleteGuild = (
+  token,
+  guildId
+) => {
+  return api.delete(
+    `/guilds/${guildId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+};
