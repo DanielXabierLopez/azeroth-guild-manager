@@ -104,7 +104,7 @@ button:hover {
   font-size: 4rem;
   font-weight: bold;
   color: #c89b3c;
-
   margin-top: 1rem;
-  margin-bottom: 0;
+
+  text-shadow: 0 0 10px rgba(200, 155, 60, 0.3);
 }
