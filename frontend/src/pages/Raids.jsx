@@ -5,8 +5,11 @@ import {
   createRaid,
 } from "../services/raid.service";
 
+import { getGuilds } from "../services/guild.service";
+
 const Raids = () => {
   const [raids, setRaids] = useState([]);
+  const [guilds, setGuilds] = useState([]);
 
   const [formData, setFormData] =
     useState({
@@ -20,6 +23,7 @@ const Raids = () => {
 
   useEffect(() => {
     loadRaids();
+    loadGuilds();
   }, []);
 
   const loadRaids = async () => {
@@ -31,6 +35,20 @@ const Raids = () => {
         await getRaids(token);
 
       setRaids(response.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const loadGuilds = async () => {
+    try {
+      const token =
+        localStorage.getItem("token");
+
+      const response =
+        await getGuilds(token);
+
+      setGuilds(response.data);
     } catch (error) {
       console.error(error);
     }
@@ -55,7 +73,7 @@ const Raids = () => {
         formData
       );
 
-      loadRaids();
+      await loadRaids();
 
       setFormData({
         title: "",
@@ -110,12 +128,24 @@ const Raids = () => {
           onChange={handleChange}
         />
 
-        <input
+        <select
           name="guild"
-          placeholder="ID Guild"
           value={formData.guild}
           onChange={handleChange}
-        />
+        >
+          <option value="">
+            Selecciona una guild
+          </option>
+
+          {guilds.map((guild) => (
+            <option
+              key={guild._id}
+              value={guild._id}
+            >
+              {guild.name}
+            </option>
+          ))}
+        </select>
 
         <button type="submit">
           Crear Raid
@@ -137,6 +167,14 @@ const Raids = () => {
           </p>
 
           <p>{raid.description}</p>
+
+          {raid.guild && (
+            <p>
+              Guild:
+              {" "}
+              {raid.guild.name}
+            </p>
+          )}
         </div>
       ))}
     </div>
