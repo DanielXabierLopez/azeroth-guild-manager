@@ -80,7 +80,10 @@ const getRaidSignups = async (req, res) => {
   try {
     const signups = await RaidSignup.find()
       .populate("raid", "title raidName")
-      .populate("character", "name");
+      .populate(
+        "character",
+        "name class specialization"
+      );
 
     res.status(200).json(signups);
   } catch (error) {
