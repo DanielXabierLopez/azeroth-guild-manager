@@ -425,33 +425,7 @@ const Raids = () => {
                 </div>
               </div>
             )}
-            <div
-              style={{
-                display: "flex",
-                gap: "0.5rem",
-                marginTop: "0.5rem",
-              }}
-            >
-              <button
-                onClick={() =>
-                  handleJoinRaid(
-                    raid._id
-                  )
-                }
-              >
-                Apuntarse
-              </button>
 
-              <button
-                onClick={() =>
-                  handleLeaveRaid(
-                    raid._id
-                  )
-                }
-              >
-                Abandonar
-              </button>
-            </div>
 
             <div
               style={{
