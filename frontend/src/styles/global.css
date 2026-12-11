@@ -136,3 +136,65 @@ button:hover {
 .member-item {
   margin-bottom: 0.4rem;
 }
+
+.guild-master {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #444;
+}
+
+.guild-master-name {
+  color: #c89b3c;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.guild-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.member-count {
+  background: #111;
+  border: 1px solid #c89b3c;
+  color: #c89b3c;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.members-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #1f1f1f;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.members-box h4 {
+  color: #c89b3c;
+  margin-bottom: 0.75rem;
+}
+
+.member-item {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #333;
+}
+
+.member-item:last-child {
+  border-bottom: none;
+}
+
+.guild-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.guild-select {
+  width: 100%;
+  margin-top: 0.75rem;
+}

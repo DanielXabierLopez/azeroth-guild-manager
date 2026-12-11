@@ -12,16 +12,16 @@ import {
 
 const Guilds = () => {
   const [guilds, setGuilds] = useState([]);
-  const [characters, setCharacters] =
-    useState([]);
+  const [characters, setCharacters] = useState([]);
 
   const [editingId, setEditingId] =
     useState(null);
 
   const [expandedGuild, setExpandedGuild] =
     useState(null);
+
   const [selectedCharacter, setSelectedCharacter] =
-    useState({});
+    useState("");
 
   const [formData, setFormData] =
     useState({
@@ -157,9 +157,17 @@ const Guilds = () => {
       console.error(error);
     }
   };
+
   const handleJoinGuild = async (
     guildId
   ) => {
+    if (!selectedCharacter) {
+      alert(
+        "Selecciona un personaje"
+      );
+      return;
+    }
+
     try {
       const token =
         localStorage.getItem("token");
@@ -179,6 +187,13 @@ const Guilds = () => {
   const handleLeaveGuild = async (
     guildId
   ) => {
+    if (!selectedCharacter) {
+      alert(
+        "Selecciona un personaje"
+      );
+      return;
+    }
+
     try {
       const token =
         localStorage.getItem("token");
@@ -318,67 +333,74 @@ const Guilds = () => {
                     ?.class
                 }
               </p>
+            </div>
 
-              <p>
-                <strong>
-                  Miembros:
-                </strong><select
-                  value={selectedCharacter}
-                  onChange={(e) =>
-                    setSelectedCharacter(
-                      e.target.value
+            <div className="guild-info">
+              <span>
+                Miembros
+              </span>
+
+              <span className="member-count">
+                {guild.members
+                  ?.length || 0}
+              </span>
+            </div>
+
+            <div className="guild-actions">
+              <select
+                className="guild-select"
+                value={
+                  selectedCharacter
+                }
+                onChange={(e) =>
+                  setSelectedCharacter(
+                    e.target.value
+                  )
+                }
+              >
+                <option value="">
+                  Selecciona personaje
+                </option>
+
+                {characters.map(
+                  (character) => (
+                    <option
+                      key={
+                        character._id
+                      }
+                      value={
+                        character._id
+                      }
+                    >
+                      {
+                        character.name
+                      }
+                    </option>
+                  )
+                )}
+              </select>
+
+              <div className="guild-buttons">
+                <button
+                  onClick={() =>
+                    handleJoinGuild(
+                      guild._id
                     )
                   }
                 >
-                  <option value="">
-                    Selecciona personaje
-                  </option>
+                  Unirse
+                </button>
 
-                  {characters.map(
-                    (character) => (
-                      <option
-                        key={character._id}
-                        value={
-                          character._id
-                        }
-                      >
-                        {character.name}
-                      </option>
+                <button
+                  onClick={() =>
+                    handleLeaveGuild(
+                      guild._id
                     )
-                  )}
-                </select>
-
-                <div
-                  style={{
-                    display: "flex",
-                    gap: "0.5rem",
-                    marginTop: "0.5rem",
-                  }}
+                  }
                 >
-                  <button
-                    onClick={() =>
-                      handleJoinGuild(
-                        guild._id
-                      )
-                    }
-                  >
-                    Unirse
-                  </button>
-
-                  <button
-                    onClick={() =>
-                      handleLeaveGuild(
-                        guild._id
-                      )
-                    }
-                  >
-                    Abandonar
-                  </button>
-                </div>
-                {" "}
-                {guild.members
-                  ?.length || 0}
-              </p>
+                  Abandonar
+                </button>
+              </div>
             </div>
 
             <button
@@ -389,39 +411,39 @@ const Guilds = () => {
               }
             >
               {expandedGuild ===
-                guild._id
+              guild._id
                 ? "Ocultar miembros"
                 : "Ver miembros"}
             </button>
 
             {expandedGuild ===
               guild._id && (
-                <div className="members-box">
-                  <h4>
-                    Miembros
-                  </h4>
+              <div className="members-box">
+                <h4>
+                  Miembros
+                </h4>
 
-                  {guild.members?.map(
-                    (member) => (
-                      <p
-                        key={
-                          member._id
-                        }
-                        className="member-item"
-                      >
-                        • {member.name}
-                        {" - "}
-                        {
-                          member.specialization
-                        }{" "}
-                        {
-                          member.class
-                        }
-                      </p>
-                    )
-                  )}
-                </div>
-              )}
+                {guild.members?.map(
+                  (member) => (
+                    <p
+                      key={
+                        member._id
+                      }
+                      className="member-item"
+                    >
+                      • {member.name}
+                      {" - "}
+                      {
+                        member.specialization
+                      }{" "}
+                      {
+                        member.class
+                      }
+                    </p>
+                  )
+                )}
+              </div>
+            )}
 
             <div
               style={{
