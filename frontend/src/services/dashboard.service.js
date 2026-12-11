@@ -12,10 +12,25 @@ export const getDashboardData = async (
       getRaids(token),
     ]);
 
+  const upcomingRaids =
+    raids.data
+      .sort(
+        (a, b) =>
+          new Date(a.date) -
+          new Date(b.date)
+      )
+      .slice(0, 5);
+
   return {
     characters:
       characters.data.length,
-    guilds: guilds.data.length,
-    raids: raids.data.length,
+
+    guilds:
+      guilds.data.length,
+
+    raids:
+      raids.data.length,
+
+    upcomingRaids,
   };
 };
