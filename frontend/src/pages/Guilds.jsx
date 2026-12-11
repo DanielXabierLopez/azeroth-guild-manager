@@ -21,7 +21,7 @@ const Guilds = () => {
     useState(null);
 
   const [selectedCharacter, setSelectedCharacter] =
-    useState("");
+    useState({});
 
   const [formData, setFormData] =
     useState({
