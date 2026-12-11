@@ -208,3 +208,11 @@ button:hover {
   border-radius: 6px;
   font-weight: bold;
 }
+.navbar-logo {
+  color: #c89b3c;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.navbar-logo:hover {
+  opacity: 0.9;
+}

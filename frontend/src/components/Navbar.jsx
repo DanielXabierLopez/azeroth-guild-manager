@@ -12,40 +12,61 @@ const Navbar = () => {
 
   const navigate = useNavigate();
 
+  const token =
+    localStorage.getItem("token");
+
   const handleLogout = () => {
     logout();
+
     navigate("/login");
   };
 
   return (
     <nav className="navbar">
-      <h2 className="navbar-logo">
+      <Link
+        to="/"
+        className="navbar-logo"
+      >
         Azeroth Guild Manager
-      </h2>
+      </Link>
 
       <div className="navbar-links">
-        <Link to="/dashboard">
-          Dashboard
-        </Link>
+        {token ? (
+          <>
+            <Link to="/dashboard">
+              Dashboard
+            </Link>
 
-        <Link to="/characters">
-          Characters
-        </Link>
+            <Link to="/characters">
+              Characters
+            </Link>
 
-        <Link to="/guilds">
-          Guilds
-        </Link>
+            <Link to="/guilds">
+              Guilds
+            </Link>
 
-        <Link to="/raids">
-          Raids
-        </Link>
+            <Link to="/raids">
+              Raids
+            </Link>
 
-        <button
-          className="logout-btn"
-          onClick={handleLogout}
-        >
-          Logout
-        </button>
+            <button
+              className="logout-btn"
+              onClick={handleLogout}
+            >
+              Logout
+            </button>
+          </>
+        ) : (
+          <>
+            <Link to="/login">
+              Login
+            </Link>
+
+            <Link to="/register">
+              Register
+            </Link>
+          </>
+        )}
       </div>
     </nav>
   );
