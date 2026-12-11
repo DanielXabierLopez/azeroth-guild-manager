@@ -7,8 +7,12 @@ import {
   updateRaid,
 } from "../services/raid.service";
 
+import { getCharacters } from "../services/character.service";
+
 import {
   getRaidSignups,
+  joinRaid,
+  leaveRaid,
 } from "../services/raidSignup.service";
 
 import { getGuilds } from "../services/guild.service";
@@ -26,6 +30,11 @@ const Raids = () => {
   const [editingId, setEditingId] =
     useState(null);
 
+  const [characters, setCharacters] =
+    useState([]);
+
+  const [selectedCharacters, setSelectedCharacters] =
+    useState({});
   const [formData, setFormData] =
     useState({
       title: "",
@@ -40,6 +49,7 @@ const Raids = () => {
     loadRaids();
     loadGuilds();
     loadRaidSignups();
+    loadCharacters();
   }, []);
 
   const loadRaids = async () => {
@@ -182,6 +192,89 @@ const Raids = () => {
         : raidId
     );
   };
+  const loadCharacters = async () => {
+    try {
+      const token =
+        localStorage.getItem("token");
+
+      const response =
+        await getCharacters(token);
+
+      setCharacters(response.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  const handleJoinRaid = async (
+    raidId
+  ) => {
+    const characterId =
+      selectedCharacters[raidId];
+
+    if (!characterId) {
+      alert(
+        "Selecciona un personaje"
+      );
+      return;
+    }
+
+    try {
+      const token =
+        localStorage.getItem("token");
+
+      await joinRaid(
+        token,
+        raidId,
+        characterId
+      );
+
+      await loadRaidSignups();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  const handleLeaveRaid = async (
+    raidId
+  ) => {
+    const characterId =
+      selectedCharacters[raidId];
+
+    if (!characterId) {
+      alert(
+        "Selecciona un personaje"
+      );
+      return;
+    }
+
+    const signup =
+      raidSignups.find(
+        (signup) =>
+          signup.raid?._id === raidId &&
+          signup.character?._id ===
+          characterId
+      );
+
+    if (!signup) {
+      alert(
+        "Ese personaje no está apuntado"
+      );
+      return;
+    }
+
+    try {
+      const token =
+        localStorage.getItem("token");
+
+      await leaveRaid(
+        token,
+        signup._id
+      );
+
+      await loadRaidSignups();
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
     <div>
@@ -279,11 +372,64 @@ const Raids = () => {
             </p>
 
             {raid.guild && (
-              <p>
-                Guild:{" "}
-                {raid.guild.name}
-              </p>
+              <>
+                <p>
+                  Guild: {raid.guild.name}
+                </p>
+
+                <select
+                  value={
+                    selectedCharacters[raid._id] || ""
+                  }
+                  onChange={(e) =>
+                    setSelectedCharacters({
+                      ...selectedCharacters,
+                      [raid._id]: e.target.value,
+                    })
+                  }
+                >
+                  <option value="">
+                    Selecciona personaje
+                  </option>
+
+                  {characters.map((character) => (
+                    <option
+                      key={character._id}
+                      value={character._id}
+                    >
+                      {character.name}
+                    </option>
+                  ))}
+                </select>
+              </>
             )}
+            <div
+              style={{
+                display: "flex",
+                gap: "0.5rem",
+                marginTop: "0.5rem",
+              }}
+            >
+              <button
+                onClick={() =>
+                  handleJoinRaid(
+                    raid._id
+                  )
+                }
+              >
+                Apuntarse
+              </button>
+
+              <button
+                onClick={() =>
+                  handleLeaveRaid(
+                    raid._id
+                  )
+                }
+              >
+                Abandonar
+              </button>
+            </div>
 
             <div
               style={{
@@ -300,7 +446,7 @@ const Raids = () => {
                 }
               >
                 {expandedRaid ===
-                raid._id
+                  raid._id
                   ? "Ocultar participantes"
                   : "Ver participantes"}
               </button>
@@ -326,35 +472,35 @@ const Raids = () => {
 
             {expandedRaid ===
               raid._id && (
-              <div className="members-box">
-                <h4>
-                  Participantes
-                </h4>
+                <div className="members-box">
+                  <h4>
+                    Participantes
+                  </h4>
 
-                {raidSignups
-                  .filter(
-                    (signup) =>
-                      signup.raid
-                        ?._id ===
-                      raid._id
-                  )
-                  .map((signup) => (
-                    <p
-                      key={
-                        signup._id
-                      }
-                      className="member-item"
-                    >
-                      •{" "}
-                      {
-                        signup
-                          .character
-                          ?.name
-                      }
-                    </p>
-                  ))}
-              </div>
-            )}
+                  {raidSignups
+                    .filter(
+                      (signup) =>
+                        signup.raid
+                          ?._id ===
+                        raid._id
+                    )
+                    .map((signup) => (
+                      <p
+                        key={
+                          signup._id
+                        }
+                        className="member-item"
+                      >
+                        • {signup.character?.name}
+                        {" - "}
+                        {signup.character?.specialization}
+                        {" "}
+                        {signup.character?.class}
+
+                      </p>
+                    ))}
+                </div>
+              )}
           </div>
         ))}
       </div>
