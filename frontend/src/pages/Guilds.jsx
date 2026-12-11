@@ -175,7 +175,7 @@ const Guilds = () => {
       await joinGuild(
         token,
         guildId,
-        selectedCharacter
+        selectedCharacters[guildId]
       );
 
       loadGuilds();
@@ -201,7 +201,7 @@ const Guilds = () => {
       await leaveGuild(
         token,
         guildId,
-        selectedCharacter
+        selectedCharacters[guildId]
       );
 
       loadGuilds();
@@ -350,12 +350,14 @@ const Guilds = () => {
               <select
                 className="guild-select"
                 value={
-                  selectedCharacter
+                  selectedCharacters[guild._id] || ""
                 }
                 onChange={(e) =>
-                  setSelectedCharacter(
-                    e.target.value
-                  )
+                  setSelectedCharacters({
+                    ...selectedCharacters,
+                    [guild._id]:
+                      e.target.value,
+                  })
                 }
               >
                 <option value="">
@@ -411,39 +413,39 @@ const Guilds = () => {
               }
             >
               {expandedGuild ===
-              guild._id
+                guild._id
                 ? "Ocultar miembros"
                 : "Ver miembros"}
             </button>
 
             {expandedGuild ===
               guild._id && (
-              <div className="members-box">
-                <h4>
-                  Miembros
-                </h4>
+                <div className="members-box">
+                  <h4>
+                    Miembros
+                  </h4>
 
-                {guild.members?.map(
-                  (member) => (
-                    <p
-                      key={
-                        member._id
-                      }
-                      className="member-item"
-                    >
-                      • {member.name}
-                      {" - "}
-                      {
-                        member.specialization
-                      }{" "}
-                      {
-                        member.class
-                      }
-                    </p>
-                  )
-                )}
-              </div>
-            )}
+                  {guild.members?.map(
+                    (member) => (
+                      <p
+                        key={
+                          member._id
+                        }
+                        className="member-item"
+                      >
+                        • {member.name}
+                        {" - "}
+                        {
+                          member.specialization
+                        }{" "}
+                        {
+                          member.class
+                        }
+                      </p>
+                    )
+                  )}
+                </div>
+              )}
 
             <div
               style={{
