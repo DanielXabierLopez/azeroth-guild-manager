@@ -8,14 +8,15 @@ import {
   updateGuild,
 } from "../services/guild.service";
 
-
 const Guilds = () => {
-  const [guilds, setGuilds] =
-    useState([]);
+  const [guilds, setGuilds] = useState([]);
   const [characters, setCharacters] =
     useState([]);
 
   const [editingId, setEditingId] =
+    useState(null);
+
+  const [expandedGuild, setExpandedGuild] =
     useState(null);
 
   const [formData, setFormData] =
@@ -45,6 +46,7 @@ const Guilds = () => {
       console.error(error);
     }
   };
+
   const loadCharacters = async () => {
     try {
       const token =
@@ -59,7 +61,6 @@ const Guilds = () => {
     }
   };
 
-
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -67,9 +68,16 @@ const Guilds = () => {
         e.target.value,
     });
   };
-  const handleEdit = (
-    guild
-  ) => {
+
+  const toggleGuild = (guildId) => {
+    setExpandedGuild(
+      expandedGuild === guildId
+        ? null
+        : guildId
+    );
+  };
+
+  const handleEdit = (guild) => {
     setEditingId(guild._id);
 
     setFormData({
@@ -79,9 +87,11 @@ const Guilds = () => {
         guild.faction || "Horde",
       description:
         guild.description || "",
+      characterId:
+        guild.guildMaster?._id ||
+        "",
     });
   };
-
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -118,6 +128,7 @@ const Guilds = () => {
       console.error(error);
     }
   };
+
   const handleDelete = async (
     guildId
   ) => {
@@ -184,6 +195,7 @@ const Guilds = () => {
           }
           onChange={handleChange}
         />
+
         <select
           name="characterId"
           value={formData.characterId}
@@ -193,14 +205,18 @@ const Guilds = () => {
             Selecciona Guild Master
           </option>
 
-          {characters.map((character) => (
-            <option
-              key={character._id}
-              value={character._id}
-            >
-              {character.name}
-            </option>
-          ))}
+          {characters.map(
+            (character) => (
+              <option
+                key={character._id}
+                value={
+                  character._id
+                }
+              >
+                {character.name}
+              </option>
+            )
+          )}
         </select>
 
         <button type="submit">
@@ -221,16 +237,97 @@ const Guilds = () => {
             <h3>{guild.name}</h3>
 
             <p>
-              Servidor: {guild.server}
+              Servidor:{" "}
+              {guild.server}
             </p>
 
             <p>
-              Facción: {guild.faction}
+              Facción:{" "}
+              {guild.faction}
             </p>
 
             <p>
               {guild.description}
             </p>
+
+            <hr />
+
+            <div className="guild-master">
+              <p>
+                <strong>
+                  Guild Master:
+                </strong>
+              </p>
+
+              <p className="guild-master-name">
+                ★{" "}
+                {
+                  guild.guildMaster
+                    ?.name
+                }
+              </p>
+
+              <p>
+                {
+                  guild.guildMaster
+                    ?.specialization
+                }{" "}
+                {
+                  guild.guildMaster
+                    ?.class
+                }
+              </p>
+
+              <p>
+                <strong>
+                  Miembros:
+                </strong>{" "}
+                {guild.members
+                  ?.length || 0}
+              </p>
+            </div>
+
+            <button
+              onClick={() =>
+                toggleGuild(
+                  guild._id
+                )
+              }
+            >
+              {expandedGuild ===
+              guild._id
+                ? "Ocultar miembros"
+                : "Ver miembros"}
+            </button>
+
+            {expandedGuild ===
+              guild._id && (
+              <div className="members-box">
+                <h4>
+                  Miembros
+                </h4>
+
+                {guild.members?.map(
+                  (member) => (
+                    <p
+                      key={
+                        member._id
+                      }
+                      className="member-item"
+                    >
+                      • {member.name}
+                      {" - "}
+                      {
+                        member.specialization
+                      }{" "}
+                      {
+                        member.class
+                      }
+                    </p>
+                  )
+                )}
+              </div>
+            )}
 
             <div
               style={{
@@ -241,7 +338,9 @@ const Guilds = () => {
             >
               <button
                 onClick={() =>
-                  handleEdit(guild)
+                  handleEdit(
+                    guild
+                  )
                 }
               >
                 Editar
@@ -249,7 +348,9 @@ const Guilds = () => {
 
               <button
                 onClick={() =>
-                  handleDelete(guild._id)
+                  handleDelete(
+                    guild._id
+                  )
                 }
               >
                 Eliminar

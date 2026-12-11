@@ -108,3 +108,31 @@ button:hover {
 
   text-shadow: 0 0 10px rgba(200, 155, 60, 0.3);
 }
+
+.guild-master {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #444;
+}
+
+.guild-master-name {
+  color: #c89b3c;
+  font-weight: bold;
+}
+
+.members-box {
+  margin-top: 1rem;
+  padding: 1rem;
+
+  background: #1f1f1f;
+  border-radius: 8px;
+}
+
+.members-box h4 {
+  margin-bottom: 0.5rem;
+  color: #c89b3c;
+}
+
+.member-item {
+  margin-bottom: 0.4rem;
+}
