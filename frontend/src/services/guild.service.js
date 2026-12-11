@@ -50,3 +50,34 @@ export const updateGuild = (
     }
   );
 };
+export const joinGuild = (
+  token,
+  guildId,
+  characterId
+) => {
+  return api.post(
+    `/guilds/${guildId}/join`,
+    { characterId },
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+};
+
+export const leaveGuild = (
+  token,
+  guildId,
+  characterId
+) => {
+  return api.post(
+    `/guilds/${guildId}/leave`,
+    { characterId },
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+};
