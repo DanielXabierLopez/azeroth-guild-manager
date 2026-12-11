@@ -354,8 +354,7 @@ const Raids = () => {
 
             <p>{raid.raidName}</p>
 
-            <p>
-              Participantes:{" "}
+            <p className="raid-count">
               {
                 raidSignups.filter(
                   (signup) =>
@@ -372,12 +371,13 @@ const Raids = () => {
             </p>
 
             {raid.guild && (
-              <>
+              <div className="guild-actions">
                 <p>
                   Guild: {raid.guild.name}
                 </p>
 
                 <select
+                  className="guild-select"
                   value={
                     selectedCharacters[raid._id] || ""
                   }
@@ -401,7 +401,29 @@ const Raids = () => {
                     </option>
                   ))}
                 </select>
-              </>
+
+                <div className="guild-buttons">
+                  <button
+                    onClick={() =>
+                      handleJoinRaid(
+                        raid._id
+                      )
+                    }
+                  >
+                    Apuntarse
+                  </button>
+
+                  <button
+                    onClick={() =>
+                      handleLeaveRaid(
+                        raid._id
+                      )
+                    }
+                  >
+                    Abandonar
+                  </button>
+                </div>
+              </div>
             )}
             <div
               style={{
