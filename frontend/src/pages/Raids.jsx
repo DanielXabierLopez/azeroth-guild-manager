@@ -7,11 +7,22 @@ import {
   updateRaid,
 } from "../services/raid.service";
 
+import {
+  getRaidSignups,
+} from "../services/raidSignup.service";
+
 import { getGuilds } from "../services/guild.service";
 
 const Raids = () => {
   const [raids, setRaids] = useState([]);
+  const [raidSignups, setRaidSignups] =
+    useState([]);
+
+  const [expandedRaid, setExpandedRaid] =
+    useState(null);
+
   const [guilds, setGuilds] = useState([]);
+
   const [editingId, setEditingId] =
     useState(null);
 
@@ -28,6 +39,7 @@ const Raids = () => {
   useEffect(() => {
     loadRaids();
     loadGuilds();
+    loadRaidSignups();
   }, []);
 
   const loadRaids = async () => {
@@ -58,10 +70,25 @@ const Raids = () => {
     }
   };
 
+  const loadRaidSignups = async () => {
+    try {
+      const token =
+        localStorage.getItem("token");
+
+      const response =
+        await getRaidSignups(token);
+
+      setRaidSignups(response.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [e.target.name]:
+        e.target.value,
     });
   };
 
@@ -103,29 +130,29 @@ const Raids = () => {
   };
 
   const handleDelete = async (
-  raidId
-) => {
-  const confirmed =
-    window.confirm(
-      "¿Seguro que quieres eliminar esta raid?"
-    );
+    raidId
+  ) => {
+    const confirmed =
+      window.confirm(
+        "¿Seguro que quieres eliminar esta raid?"
+      );
 
-  if (!confirmed) return;
+    if (!confirmed) return;
 
-  try {
-    const token =
-      localStorage.getItem("token");
+    try {
+      const token =
+        localStorage.getItem("token");
 
-    await deleteRaid(
-      token,
-      raidId
-    );
+      await deleteRaid(
+        token,
+        raidId
+      );
 
-    loadRaids();
-  } catch (error) {
-    console.error(error);
-  }
-};
+      loadRaids();
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   const handleEdit = (raid) => {
     setEditingId(raid._id);
@@ -146,12 +173,22 @@ const Raids = () => {
     });
   };
 
+  const toggleRaid = (
+    raidId
+  ) => {
+    setExpandedRaid(
+      expandedRaid === raidId
+        ? null
+        : raidId
+    );
+  };
+
   return (
     <div>
       <h1>Raids</h1>
 
       <form onSubmit={handleSubmit}>
-                <input
+        <input
           name="title"
           placeholder="Título"
           value={formData.title}
@@ -225,8 +262,15 @@ const Raids = () => {
             <p>{raid.raidName}</p>
 
             <p>
-              Máximo jugadores:
-              {" "}
+              Participantes:{" "}
+              {
+                raidSignups.filter(
+                  (signup) =>
+                    signup.raid?._id ===
+                    raid._id
+                ).length
+              }
+              {" / "}
               {raid.maxPlayers}
             </p>
 
@@ -250,6 +294,19 @@ const Raids = () => {
             >
               <button
                 onClick={() =>
+                  toggleRaid(
+                    raid._id
+                  )
+                }
+              >
+                {expandedRaid ===
+                raid._id
+                  ? "Ocultar participantes"
+                  : "Ver participantes"}
+              </button>
+
+              <button
+                onClick={() =>
                   handleEdit(raid)
                 }
               >
@@ -266,6 +323,38 @@ const Raids = () => {
                 Eliminar
               </button>
             </div>
+
+            {expandedRaid ===
+              raid._id && (
+              <div className="members-box">
+                <h4>
+                  Participantes
+                </h4>
+
+                {raidSignups
+                  .filter(
+                    (signup) =>
+                      signup.raid
+                        ?._id ===
+                      raid._id
+                  )
+                  .map((signup) => (
+                    <p
+                      key={
+                        signup._id
+                      }
+                      className="member-item"
+                    >
+                      •{" "}
+                      {
+                        signup
+                          .character
+                          ?.name
+                      }
+                    </p>
+                  ))}
+              </div>
+            )}
           </div>
         ))}
       </div>
