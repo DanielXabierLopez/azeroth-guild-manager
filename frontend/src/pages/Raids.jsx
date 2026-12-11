@@ -35,6 +35,7 @@ const Raids = () => {
 
   const [selectedCharacters, setSelectedCharacters] =
     useState({});
+
   const [formData, setFormData] =
     useState({
       title: "",
@@ -89,6 +90,20 @@ const Raids = () => {
         await getRaidSignups(token);
 
       setRaidSignups(response.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const loadCharacters = async () => {
+    try {
+      const token =
+        localStorage.getItem("token");
+
+      const response =
+        await getCharacters(token);
+
+      setCharacters(response.data);
     } catch (error) {
       console.error(error);
     }
@@ -192,19 +207,7 @@ const Raids = () => {
         : raidId
     );
   };
-  const loadCharacters = async () => {
-    try {
-      const token =
-        localStorage.getItem("token");
 
-      const response =
-        await getCharacters(token);
-
-      setCharacters(response.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
   const handleJoinRaid = async (
     raidId
   ) => {
@@ -233,6 +236,7 @@ const Raids = () => {
       console.error(error);
     }
   };
+
   const handleLeaveRaid = async (
     raidId
   ) => {
@@ -251,7 +255,7 @@ const Raids = () => {
         (signup) =>
           signup.raid?._id === raidId &&
           signup.character?._id ===
-          characterId
+            characterId
       );
 
     if (!signup) {
@@ -354,6 +358,12 @@ const Raids = () => {
 
             <p>{raid.raidName}</p>
 
+            <p>
+              {new Date(
+                raid.date
+              ).toLocaleString()}
+            </p>
+
             <p className="raid-count">
               {
                 raidSignups.filter(
@@ -373,18 +383,22 @@ const Raids = () => {
             {raid.guild && (
               <div className="guild-actions">
                 <p>
-                  Guild: {raid.guild.name}
+                  Guild:{" "}
+                  {raid.guild.name}
                 </p>
 
                 <select
                   className="guild-select"
                   value={
-                    selectedCharacters[raid._id] || ""
+                    selectedCharacters[
+                      raid._id
+                    ] || ""
                   }
                   onChange={(e) =>
                     setSelectedCharacters({
                       ...selectedCharacters,
-                      [raid._id]: e.target.value,
+                      [raid._id]:
+                        e.target.value,
                     })
                   }
                 >
@@ -392,18 +406,27 @@ const Raids = () => {
                     Selecciona personaje
                   </option>
 
-                  {characters.map((character) => (
-                    <option
-                      key={character._id}
-                      value={character._id}
-                    >
-                      {character.name}
-                    </option>
-                  ))}
+                  {characters.map(
+                    (character) => (
+                      <option
+                        key={
+                          character._id
+                        }
+                        value={
+                          character._id
+                        }
+                      >
+                        {
+                          character.name
+                        }
+                      </option>
+                    )
+                  )}
                 </select>
 
                 <div className="guild-buttons">
                   <button
+                    type="button"
                     onClick={() =>
                       handleJoinRaid(
                         raid._id
@@ -414,6 +437,7 @@ const Raids = () => {
                   </button>
 
                   <button
+                    type="button"
                     onClick={() =>
                       handleLeaveRaid(
                         raid._id
@@ -426,7 +450,6 @@ const Raids = () => {
               </div>
             )}
 
-
             <div
               style={{
                 display: "flex",
@@ -435,6 +458,7 @@ const Raids = () => {
               }}
             >
               <button
+                type="button"
                 onClick={() =>
                   toggleRaid(
                     raid._id
@@ -442,12 +466,13 @@ const Raids = () => {
                 }
               >
                 {expandedRaid ===
-                  raid._id
+                raid._id
                   ? "Ocultar participantes"
                   : "Ver participantes"}
               </button>
 
               <button
+                type="button"
                 onClick={() =>
                   handleEdit(raid)
                 }
@@ -456,6 +481,7 @@ const Raids = () => {
               </button>
 
               <button
+                type="button"
                 onClick={() =>
                   handleDelete(
                     raid._id
@@ -468,35 +494,43 @@ const Raids = () => {
 
             {expandedRaid ===
               raid._id && (
-                <div className="members-box">
-                  <h4>
-                    Participantes
-                  </h4>
+              <div className="members-box">
+                <h4>
+                  Participantes
+                </h4>
 
-                  {raidSignups
-                    .filter(
-                      (signup) =>
-                        signup.raid
-                          ?._id ===
-                        raid._id
-                    )
-                    .map((signup) => (
-                      <p
-                        key={
-                          signup._id
-                        }
-                        className="member-item"
-                      >
-                        • {signup.character?.name}
-                        {" - "}
-                        {signup.character?.specialization}
-                        {" "}
-                        {signup.character?.class}
-
-                      </p>
-                    ))}
-                </div>
-              )}
+                {raidSignups
+                  .filter(
+                    (signup) =>
+                      signup.raid
+                        ?._id ===
+                      raid._id
+                  )
+                  .map((signup) => (
+                    <p
+                      key={
+                        signup._id
+                      }
+                      className="member-item"
+                    >
+                      •{" "}
+                      {
+                        signup.character
+                          ?.name
+                      }
+                      {" - "}
+                      {
+                        signup.character
+                          ?.specialization
+                      }{" "}
+                      {
+                        signup.character
+                          ?.class
+                      }
+                    </p>
+                  ))}
+              </div>
+            )}
           </div>
         ))}
       </div>
